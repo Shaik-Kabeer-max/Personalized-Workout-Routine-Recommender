@@ -150,7 +150,7 @@ Personalized-Workout-Routine-Recommender/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_LINK
+git clone git clone https://github.com/Shaik-Kabeer-max/Personalized-Workout-Routine-Recommender.git
 ```
 
 ### Step 2: Open the Project Folder
