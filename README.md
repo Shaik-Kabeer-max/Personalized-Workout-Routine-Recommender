@@ -1,10 +1,14 @@
 # Personalized Workout Routine Recommender
 
+A Machine Learning-based application that recommends personalized workout activities based on users' available time, activity preferences, and workout history.
+
 ## 1. Project Overview
 
-The Personalized Workout Routine Recommender is a machine learning-based application that recommends workout activities based on users' available time, preferred activities, and workout history.
+The Personalized Workout Routine Recommender is a Machine Learning-based application designed to suggest suitable workout activities according to individual user preferences, available time, and previous workout patterns.
 
-The main objective is to improve workout completion by suggesting activities that fit users' schedules and preferences while maintaining weekly workout variety.
+The system combines Random Forest, K-Nearest Neighbours (KNN), and Collaborative Filtering techniques to generate personalized workout recommendations.
+
+It also incorporates weekly variety constraints to avoid repeatedly recommending activities that users have already completed during the selected week.
 
 ## 2. Project Objectives
 
@@ -14,35 +18,47 @@ The main objective is to improve workout completion by suggesting activities tha
 - Prevent repetitive recommendations using weekly variety constraints.
 - Handle new users and regular users differently.
 - Store workout records using SQLite.
+- Provide recommendations through an interactive web application.
 
 ## 3. Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- FastAPI
-- SQLite
-- HTML
-- CSS
-- JavaScript
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| Scikit-learn | Machine Learning algorithms |
+| FastAPI | Backend API development |
+| SQLite | Database management |
+| HTML | Frontend structure |
+| CSS | Frontend styling |
+| JavaScript | Frontend functionality |
+| Joblib | Model serialization |
+| SciPy | Sparse matrix operations |
+| Jupyter Notebook | Data exploration and model evaluation |
 
 ## 4. Machine Learning Algorithms
 
 ### Random Forest Classifier
-Predicts whether a user is likely to complete a planned workout.
+
+Predicts whether a user is likely to complete a planned workout based on available features.
 
 ### K-Nearest Neighbours (KNN)
+
 Identifies similar users based on their workout activity patterns.
 
 ### Collaborative Filtering
+
 Uses similarities between users to generate personalized recommendations.
 
 ### Hybrid Recommendation System
-Combines Random Forest and KNN scores.
+
+Combines Random Forest and KNN recommendation scores.
 
 - Random Forest Weight: 40%
 - KNN Weight: 60%
+
+The hybrid approach combines workout completion predictions with user similarity-based recommendations.
 
 ## 5. Key Features
 
@@ -75,9 +91,11 @@ The project uses a synthetic workout dataset containing:
 - Workout Date
 - Preferred Activity
 
-The SQLite database also contains an additional test record used for application testing.
+**Note:** The SQLite database contains one additional test record created during application testing.
 
 ## 7. Model Evaluation
+
+### Model Accuracy Comparison
 
 | Model | Accuracy |
 |---|---:|
@@ -86,8 +104,10 @@ The SQLite database also contains an additional test record used for application
 
 ### Random Forest Classification Results
 
-- Completed Recall: 0.71
-- Completed F1-Score: 0.73
+| Metric | Completed Class |
+|---|---:|
+| Recall | 0.71 |
+| F1-Score | 0.73 |
 
 ### Hybrid Recommendation Top 3
 
@@ -95,22 +115,28 @@ The SQLite database also contains an additional test record used for application
 2. Cardio
 3. Yoga
 
-The recommendation scores represent ranking values, not calibrated completion probabilities.
+**Important:** Recommendation scores represent ranking values, not calibrated workout completion probabilities.
+
+The evaluation results are based on the current synthetic dataset and may differ when tested with real-world data.
 
 ## 8. User Classification
 
-Users are classified based on workout history:
+Users are classified based on their workout history:
 
-- New User: Fewer than 3 workout records.
-- Regular User: 3 or more workout records.
+- **New User:** Fewer than 3 workout records.
+- **Regular User:** 3 or more workout records.
 
 New users receive favourite-based recommendations, while regular users receive hybrid recommendations.
+
+This classification uses workout-record count as a proxy for user experience.
 
 ## 9. Weekly Variety
 
 The system checks activities already completed by a user during the selected week.
 
-Previously completed activities are removed from the recommendation ranking to encourage variety.
+Previously completed activities are removed from the recommendation ranking to encourage workout variety.
+
+This helps reduce repetitive recommendations and encourages users to explore different activities.
 
 ## 10. Project Structure
 
@@ -142,10 +168,13 @@ Personalized-Workout-Routine-Recommender/
 │   └── script.js
 │
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## 11. Installation and Execution
+
+Follow these steps to run the project locally.
 
 ### Step 1: Clone the Repository
 
@@ -167,9 +196,9 @@ python -m venv venv
 
 ### Step 4: Activate Virtual Environment
 
-Windows:
+**Windows PowerShell:**
 
-```bash
+```powershell
 venv\Scripts\Activate.ps1
 ```
 
@@ -185,17 +214,21 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Backend:
+### Step 7: Access API Documentation
 
-http://127.0.0.1:8000
-
-API Documentation:
+Open the following URL in your browser:
 
 http://127.0.0.1:8000/docs
 
-### Step 7: Run Frontend
+Backend URL:
+
+http://127.0.0.1:8000
+
+### Step 8: Run Frontend
 
 Open `frontend/index.html` using VS Code Live Server.
+
+The frontend communicates with the FastAPI backend to retrieve workout recommendations.
 
 ## 12. Future Enhancements
 
@@ -210,11 +243,14 @@ Open `frontend/index.html` using VS Code Live Server.
 
 - The current dataset is synthetic.
 - Model performance may differ on real-world workout data.
-- The recommendation scores are ranking indicators rather than calibrated probabilities.
+- Recommendation scores are ranking indicators rather than calibrated probabilities.
 - User classification currently uses workout-record count as a proxy for user experience.
+- The recommendation system requires further evaluation with real user feedback.
 
 ## 14. Conclusion
 
-The Personalized Workout Routine Recommender demonstrates how Machine Learning, Collaborative Filtering, and hybrid recommendation techniques can be combined to suggest personalized workout activities.
+The Personalized Workout Routine Recommender demonstrates how Machine Learning, Collaborative Filtering, and hybrid recommendation techniques can be combined to generate personalized workout activity suggestions.
 
-The application integrates a FastAPI backend, SQLite database, and interactive frontend to provide a complete workout recommendation system.
+The application integrates a FastAPI backend, SQLite database, trained Machine Learning models, and an interactive frontend to provide a complete workout recommendation system.
+
+This project demonstrates practical implementation of data preprocessing, Machine Learning, recommendation systems, model evaluation, database integration, and API development.
